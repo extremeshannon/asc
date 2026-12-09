@@ -1,0 +1,124 @@
+/* Alaska Skydive Center — shared site behaviour (North design). No dependencies. */
+(function () {
+  "use strict";
+  var top = document.getElementById("ps-top");
+  if (!top) return;
+  var nav = document.getElementById("ps-nav");
+  var menuBtn = document.getElementById("ps-menu-btn");
+  var desktop = window.matchMedia("(min-width: 1100px)");
+
+  /* Current section highlight: <body data-asc-nav="tandem|asp|jumpers|prices|about|contact"> */
+  var current = document.body.getAttribute("data-asc-nav");
+  var alias = { services: "tandem", booking: "", learn: "asp", team: "about", faq: "about" };
+  if (current && alias.hasOwnProperty(current)) current = alias[current];
+  if (current) {
+    var item = nav.querySelector('[data-nav="' + current + '"]');
+    if (item) item.classList.add("is-current");
+  }
+  var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  nav.querySelectorAll(".ps-nav__menu a, a.ps-nav__link").forEach(function (a) {
+    if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
+  });
+
+  /* Dropdowns (click/keyboard; hover handled in CSS on desktop) */
+  var items = nav.querySelectorAll(".ps-nav__item");
+  function closeAll(except) {
+    items.forEach(function (it) {
+      if (it === except) return;
+      it.classList.remove("is-open");
+      var b = it.querySelector("button.ps-nav__link");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  items.forEach(function (it) {
+    var b = it.querySelector("button.ps-nav__link");
+    if (!b) return;
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !it.classList.contains("is-open");
+      closeAll(it);
+      it.classList.toggle("is-open", open);
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  document.addEventListener("click", function (e) { if (!nav.contains(e.target)) closeAll(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var openItem = nav.querySelector(".ps-nav__item.is-open button");
+    closeAll();
+    if (top.classList.contains("is-menu-open")) { setMenu(false); menuBtn.focus(); }
+    else if (openItem) openItem.focus();
+  });
+
+  /* Mobile drawer */
+  function setMenu(open) {
+    top.classList.toggle("is-menu-open", open);
+    document.body.classList.toggle("ps-menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.querySelector("use").setAttribute("href", open ? "#i-x" : "#i-menu");
+    if (open && current) {
+      var cur = nav.querySelector(".ps-nav__item.is-current");
+      if (cur && cur.querySelector("button")) { cur.classList.add("is-open"); cur.querySelector("button").setAttribute("aria-expanded", "true"); }
+    }
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!top.classList.contains("is-menu-open")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a") && !desktop.matches) setMenu(false); });
+  (desktop.addEventListener ? desktop.addEventListener.bind(desktop, "change") : desktop.addListener.bind(desktop))(function () { setMenu(false); closeAll(); });
+
+  /* Header weather: latest PAAQ METAR through the site's /kiosk-awc proxy.
+     Shows "Weather unavailable" on any failure — never a guessed value.
+     No DZ open/closed status is shown: there is no verified source for it yet. */
+  var wx = document.getElementById("ps-wx");
+  var wxTemp = document.getElementById("ps-wx-temp");
+  function wxUnavailable() { if (!wx) return; wx.setAttribute("data-state", "unavailable"); wxTemp.textContent = "Weather unavailable"; wx.title = "Current observation unavailable — open jump-day weather"; }
+  if (wx && window.fetch) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    fetch("/kiosk-awc/metar?ids=PAAQ&format=json", { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        clearTimeout(timer);
+        var m = Array.isArray(data) ? data[0] : null;
+        if (!m || typeof m.temp !== "number") return wxUnavailable();
+        var obs = m.obsTime ? new Date(m.obsTime * 1000) : (m.reportTime ? new Date(m.reportTime) : null);
+        if (obs && Date.now() - obs.getTime() > 3 * 3600 * 1000) return wxUnavailable(); /* stale */
+        var f = Math.round(m.temp * 9 / 5 + 32);
+        wxTemp.textContent = f + "°F";
+        wx.setAttribute("data-state", "ok");
+        var t = obs ? obs.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Anchorage" }) : "";
+        wx.title = "PAAQ METAR " + (t ? "at " + t + " AKST" : "") + (m.rawOb ? " — " + m.rawOb : "");
+      })
+      .catch(wxUnavailable);
+  }
+
+  /* Team filters (about page) */
+  var filters = document.querySelectorAll("[data-team-filter]");
+  if (filters.length) {
+    var cards = document.querySelectorAll(".ps-team-list > li");
+    filters.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = btn.getAttribute("data-team-filter");
+        filters.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        cards.forEach(function (li) {
+          var role = (li.textContent || "").toLowerCase();
+          var show = f === "all" ||
+            (f === "instructors" && /tan-i|aff-i|instructor|coach|ti\b/.test(role)) ||
+            (f === "pilots" && /pilot/.test(role)) ||
+            (f === "media" && /videographer/.test(role)) ||
+            (f === "operations" && /dzo|manifest|packer|rigger|helper/.test(role));
+          li.hidden = !show;
+        });
+      });
+    });
+  }
+
+  /* Open the FAQ item named in the URL hash */
+  function openHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") el.open = true;
+  }
+  openHash();
+  window.addEventListener("hashchange", openHash);
+})();

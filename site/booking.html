@@ -1,31 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book a jump — Alaska Skydive Center</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Jump — Alaska Skydive Center</title>
+<meta name="description" content="Book your tandem skydive online, buy a gift certificate, or call (907) 715-4300.">
+<meta name="theme-color" content="#061d35">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body class="ps-body" data-asc-nav="booking">
 <!--# include virtual="/nav.html" -->
-  <main class="ps-wrap" style="padding-top: 32px;">
-    <div class="ps-section__head">
-      <h1>Book your experience</h1>
-      <p>Reserve online or reach us by phone or email — same options as our main booking flow.</p>
-    </div>
-    <div class="ps-about-prose">
-      <p><strong>Phone:</strong> <a href="tel:+19077154300">(907) 715-4300</a><br>
-      <strong>Email:</strong> <a href="mailto:jump@alaskaskydivecenter.com">jump@alaskaskydivecenter.com</a></p>
-    </div>
-    <p class="ps-about-cta-row">
-      <a href="https://alaska.reservations.dizio.app/" class="ps-btn ps-btn--primary" target="_blank" rel="noopener noreferrer">Online scheduling</a>
-      <a href="https://alaska.reservations.dizio.app/giftshop" class="ps-btn ps-btn--ghost" target="_blank" rel="noopener noreferrer">Gift certificates</a>
-      <a href="/contact" class="ps-btn ps-btn--ghost">Contact</a>
-    </p>
-  </main>
+<main id="main">
+<section class="ps-hero ps-hero--short" aria-labelledby="hero-title" style="--hero-pos: 60% 30%">
+  <div class="ps-hero__media"><img src="/site-assets/gallery-01-tandem.jpg" alt="" fetchpriority="high"></div>
+  <div class="ps-wrap ps-hero__inner"><div class="ps-hero__copy">
+    <p class="ps-eyebrow"><span>Tandem</span><span>Gift certificates</span><span>Groups</span></p><h1 class="ps-display ps-display--md" id="hero-title">Book your <span class="ps-accent">experience</span></h1>
+    <p class="ps-lead">Reserve online in a few minutes, or reach us by phone or email.</p>
+  </div></div>
+</section>
+<section class="ps-section"><div class="ps-wrap">
+  <div class="ps-tiles">
+    <a class="ps-tile" href="https://alaska.reservations.dizio.app/" target="_blank" rel="noopener"><svg class="ps-ico"><use href="#i-cal"/></svg>Book online</a>
+    <a class="ps-tile" href="https://alaska.reservations.dizio.app/giftshop" target="_blank" rel="noopener"><svg class="ps-ico"><use href="#i-gift"/></svg>Gift certificates</a>
+    <a class="ps-tile" href="tel:+19077154300"><svg class="ps-ico"><use href="#i-phone"/></svg>(907) 715-4300</a>
+    <a class="ps-tile" href="mailto:jump@alaskaskydivecenter.com"><svg class="ps-ico"><use href="#i-mail"/></svg>Email us</a>
+  </div>
+  <div class="ps-grid ps-grid--3" style="margin-top:28px">
+    <div class="ps-panel"><h2 style="font-size:1.6rem">Before you book</h2><ul class="ps-checks"><li>18 or older</li><li>Weight limit 220&nbsp;lb (men) / 180&nbsp;lb (women)</li><li>Plan on about half a day</li></ul><p style="margin-top:12px" class="ps-mb-0"><a href="/faq">Full FAQ &rarr;</a></p></div>
+    <div class="ps-panel"><h2 style="font-size:1.6rem">Deposits &amp; weather</h2><p class="ps-mb-0">A deposit is required to book. It&rsquo;s refunded if weather or another reason keeps us from jumping.</p></div>
+    <div class="ps-panel"><h2 style="font-size:1.6rem">Groups</h2><p class="ps-mb-0">Booking for a group? Call or <a href="/contact">contact us</a> with your party size and preferred date.</p></div>
+  </div>
+</div></section>
+</main>
 <!--# include virtual="/footer.html" -->
 </body>
 </html>
