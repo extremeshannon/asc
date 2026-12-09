@@ -92,6 +92,33 @@
       .catch(wxUnavailable);
   }
 
+  /* DZ status: set by staff in MalfunctionDZ, published to /_mdz/dz-status.json.
+     Shown only if staff updated it today (Alaska time); otherwise nothing is shown —
+     an old or missing status is never presented as "open". */
+  var dz = document.getElementById("ps-dz");
+  if (dz && window.fetch) {
+    fetch("/_mdz/dz-status.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (s) {
+        if (!s || !s.status || !s.updated_at) return;
+        var day = function (d) { return d.toLocaleDateString("en-CA", { timeZone: "America/Anchorage" }); };
+        var when = new Date(s.updated_at);
+        if (isNaN(when) || day(when) !== day(new Date())) return;
+        var label = { open: "DZ open", closed: "DZ closed", announcement: "DZ update" }[s.status];
+        if (!label) return;
+        dz.setAttribute("data-status", s.status);
+        document.getElementById("ps-dz-text").textContent = label;
+        dz.title = "Set by ASC staff at " + when.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Anchorage" }) + (s.announcement ? " — " + s.announcement : "");
+        dz.hidden = false;
+        if (s.announcement) {
+          document.getElementById("ps-notice-label").textContent = label + ":";
+          document.getElementById("ps-notice-text").textContent = s.announcement;
+          document.getElementById("ps-notice").hidden = false;
+        }
+      })
+      .catch(function () {});
+  }
+
   /* Team filters (about page) */
   var filters = document.querySelectorAll("[data-team-filter]");
   if (filters.length) {

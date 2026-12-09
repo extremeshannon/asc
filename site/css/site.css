@@ -526,3 +526,29 @@ body.ps-lightbox-open { overflow: hidden; }
   .ps-team-list__role { font-size: .85rem; }
   .ps-team-list__meta { padding: 10px 12px 12px; }
 }
+
+/* ---------- DZ status (MalfunctionDZ) ---------- */
+.ps-dz { display: inline-flex; align-items: center; gap: 6px; padding-left: 12px; border-left: 1px solid var(--line-strong); font: 700 .95rem/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.ps-dz[hidden] { display: none; }
+.ps-dz__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.ps-dz[data-status="open"] { color: var(--ok); }
+.ps-dz[data-status="open"] .ps-dz__dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.ps-dz[data-status="closed"] { color: #ff8b7a; }
+.ps-dz[data-status="closed"] .ps-dz__dot { background: #ff6b55; }
+.ps-dz[data-status="announcement"] { color: var(--orange-hi); }
+.ps-dz[data-status="announcement"] .ps-dz__dot { background: var(--orange); }
+.ps-notice { background: linear-gradient(90deg, rgba(255,121,0,.18), rgba(255,121,0,.06)); border-top: 1px solid rgba(255,121,0,.4); }
+.ps-notice[hidden] { display: none; }
+.ps-notice__inner { max-width: 1560px; margin-inline: auto; padding: 8px var(--gutter); font-size: .95rem; }
+.ps-notice b { color: var(--orange-hi); text-transform: uppercase; font-family: var(--font-display); letter-spacing: .04em; }
+@media (max-width: 600px) { .ps-dz { padding-left: 8px; font-size: .85rem; } }
+@media (max-width: 600px) {
+  .ps-wx[data-state="unavailable"], .ps-wx[data-state="loading"] { display: none; }
+  .ps-top__aside { gap: 10px; }
+}
+@media (max-width: 440px) {
+  .ps-top__aside:has(.ps-dz:not([hidden])) .ps-wx { display: none; }
+  .ps-dz { border-left: 0; padding-left: 0; }
+}
+.ps-prices > .ps-price-section-title, .ps-prices > .ps-prices-section { margin-top: 40px; }
+.ps-prices > .ps-price-section-title:first-child, .ps-prices > .ps-prices-section:first-child { margin-top: 0; }

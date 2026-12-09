@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body class="ps-body" data-asc-nav="jumpers">
+<!--# config errmsg="" -->
 <!--# include virtual="/nav.html" -->
 <main id="main">
 <section class="ps-hero" aria-labelledby="hero-title" style="--hero-pos: 50% 40%">
@@ -54,12 +55,12 @@
         </div>
         <a class="ps-card ps-card--tall" href="/prices#fun-jumpers">
           <img class="ps-card__img" src="/site-assets/photos/prices/LicensedJumper.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/site-assets/gallery-04-climbout.jpg'">
-          <div class="ps-card__body"><h3 class="ps-card__title">Jump tickets &amp; pricing</h3><p class="ps-card__text">Lift tickets from $45 for licensed skydivers.</p></div>
+          <div class="ps-card__body"><h3 class="ps-card__title">Jump tickets &amp; pricing</h3><p class="ps-card__text">Lift tickets from <!--# include virtual="/_mdz/price/lift_cessna.html" --> for licensed skydivers.</p></div>
           <span class="ps-card__go" aria-hidden="true"><svg class="ps-ico"><use href="#i-arrow"/></svg></span>
         </a>
         <div class="ps-card ps-card--tall" id="coaching">
           <img class="ps-card__img" src="/site-assets/gallery-04-climbout.jpg" alt="" loading="lazy">
-          <div class="ps-card__body"><h3 class="ps-card__title">Coaching &amp; skills</h3><p class="ps-card__text">Coaching jumps ($175) and equipment rental ($50).</p></div>
+          <div class="ps-card__body"><h3 class="ps-card__title">Coaching &amp; skills</h3><p class="ps-card__text">Coaching jumps (<!--# include virtual="/_mdz/price/coach.html" -->) and equipment rental (<!--# include virtual="/_mdz/price/equipment_rental.html" -->).</p></div>
         </div>
         <a class="ps-card ps-card--tall" href="/contact">
           <img class="ps-card__img" src="/site-assets/hero-main.jpg" alt="" loading="lazy">
@@ -75,13 +76,7 @@
   <div class="ps-wrap ps-grid ps-grid--2">
     <div>
       <h2 class="ps-h2" id="lt-h">Lift tickets<span class="ps-underline"></span></h2>
-      <ul class="ps-price-table">
-        <li><span>Lift ticket — Cessna</span><span>$45</span></li>
-        <li><span>Lift ticket — Twin Bonanza</span><span>$55</span></li>
-        <li><span>Lift ticket — Astar 5K</span><span>$100</span></li>
-        <li><span>Coaching jump</span><span>$175</span></li>
-        <li><span>Equipment rental</span><span>$50</span></li>
-      </ul>
+      <!--# include virtual="/_mdz/prices-section/fun-jumpers.html" -->
       <p class="ps-small ps-muted" style="margin-top:10px">From our <a href="/prices#fun-jumpers">current price list</a>.</p>
     </div>
     <div class="ps-panel">

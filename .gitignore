@@ -9,3 +9,7 @@ build/
 # Use public/ for marketing images (/site-assets/), not uploads/
 uploads/
 *:Zone.Identifier
+
+# Published by MalfunctionDZ (asc_data_publish / asc_publish_service) — never edit or commit
+site/_mdz/
+site/team/
