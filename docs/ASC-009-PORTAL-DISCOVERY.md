@@ -1,12 +1,14 @@
 # ASC-009 Customer Portal — discovery (no code yet)
 
+> SkyForge is the new name for MalfunctionDZ (repo `extremeshannon/skyforge`). Code, cookies, container names (`platform_py`) and `malfunctiondz.com` URLs still use the old name until the rename lands.
+
 Package: `ASC_UI_Mockup_North/04_Approved_Package_ZIPs/ASC-009_Final_Approved.zip` (13 screens, approved 2026-12-09).
 The package requires discovery before code: *"Map each approved mockup to existing routes and APIs … Do not invent API
-endpoints or business rules."* This document is that map, from the MalfunctionDZ repo at `630ced1`.
+endpoints or business rules."* This document is that map, from the SkyForge repo (`extremeshannon/skyforge`, formerly MalfuntionDZ) at `630ced1`.
 
 ## Where the portal lives
 
-**Inside MalfunctionDZ, served at `/portal` on the ASC domain.** MalfunctionDZ already owns identity (session cookie
+**Inside SkyForge, served at `/portal` on the ASC domain.** SkyForge already owns identity (session cookie
 `malfunctiondz_session`, MFA, password reset), customer records, waivers, jump log, LMS and Stripe. Building the
 portal in the static ASC site would mean shipping credentials/records to a second system — the package's Security.md
 rules that out. The ASC host nginx proxies `/portal` (and `/login`, `/logout`) to `platform_py`; portal pages reuse the
@@ -14,10 +16,10 @@ ASC North stylesheet so the site looks continuous.
 
 ## Screen-by-screen
 
-| # | Screen | What MalfunctionDZ has today | Gap | Build effort |
+| # | Screen | What SkyForge has today | Gap | Build effort |
 |---|---|---|---|---|
 | 01 | Dashboard | Pieces below | Portal shell + summary queries | S (after the others) |
-| 02 | My bookings | `platform_bookings` (`user_id` **or** `guest_email`), `booking_service`, public booking + Stripe checkout | ASC books through **Dizio** today, not MalfunctionDZ booking. Customer-facing list/reschedule/cancel routes don't exist. | M — **blocked on decision 2** |
+| 02 | My bookings | `platform_bookings` (`user_id` **or** `guest_email`), `booking_service`, public booking + Stripe checkout | ASC books through **Dizio** today, not SkyForge booking. Customer-facing list/reschedule/cancel routes don't exist. | M — **blocked on decision 2** |
 | 03 | Waivers & documents | `platform_waivers`, `platform_waiver_signatures` (user_id / booking_id / guest_email, signed_at), Smartwaiver webhook; staff manifest API `/api/…/account/{user_id}/waivers` and `/history` already query one jumper's waivers and history — reuse those service queries, customer-scoped | Read-only "my signed waivers" route; document uploads don't exist (needs private storage + scanning) | S (read-only) · M (uploads) |
 | 04 | Logbook | `platform_jump_log_entries` (`source` manual / manifest / import), `platform_student_logbook_entries`, signed-logbook records, CSV/PDF services | Customer route; label **verified** (manifest/signed) vs **self-reported** (manual) as the package requires | S |
 | 05 | Training (ASP) | LMS: enrollments, progress, sign-offs, jump sign-offs, A-License progression card + PDF | Customer view exists for LMS students (`/lms/my-courses`); portal page links/summarizes it. Must show **instructor-approved** milestones only | S |
@@ -29,7 +31,7 @@ ASC North stylesheet so the site looks continuous.
 | 11/12 | Mobile / tablet | — | Responsive states of the above | incl. |
 | 13 | Support | Contact info, FAQ | Verified contact only — no live chat, no invented emergency number (package rule) | XS |
 
-## Not in MalfunctionDZ at all
+## Not in SkyForge at all
 
 - **Customer self-signup.** Accounts are created by staff/manifest today. A booking holds a `guest_email`, so the
   cleanest path is *claim your account*: a booking or waiver email gets an invite link, which links existing records by
@@ -45,8 +47,8 @@ badge (weather never implies status — same rule as ASC-010), aircraft "C-206" 
 ## Decisions needed from the owner
 
 1. **Accounts:** self-signup, or *claim by booking/waiver email* (recommended), or staff-created only?
-2. **Bookings:** keep Dizio (portal shows only what MalfunctionDZ knows — possibly nothing), import Dizio bookings,
-   or move ASC public booking onto MalfunctionDZ's own booking + Stripe flow? This decides whether screens 01/02/08 have data.
+2. **Bookings:** keep Dizio (portal shows only what SkyForge knows — possibly nothing), import Dizio bookings,
+   or move ASC public booking onto SkyForge's own booking + Stripe flow? This decides whether screens 01/02/08 have data.
 3. **Logbook scope:** show all `platform_jump_log_entries` for the user, labelled verified vs self-reported?
 4. **Membership:** does ASC sell memberships? If not, hide screen 07.
 5. **Events:** build ASC-008 registration first, then screen 09 reuses it?
