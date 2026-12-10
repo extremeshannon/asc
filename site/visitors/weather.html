@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather &amp; Conditions — Palmer, Alaska — Alaska Skydive Center</title>
+<meta name="description" content="Current Palmer Municipal Airport (PAAQ) observation, aviation weather, National Weather Service forecast and Alaska Skydive Center&#x27;s staff-set jumping status.">
+<meta name="theme-color" content="#061d35">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="ps-body" data-asc-nav="visitors">
+<!--# config errmsg="" -->
+<!--# include virtual="/nav.html" -->
+<main id="main">
+<section class="ps-hero ps-hero--short" aria-labelledby="hero-title" style="--hero-pos: 50% 30%">
+  <div class="ps-hero__media"><img src="/site-assets/gallery-03-solo.jpg" alt="" fetchpriority="high"></div>
+  <div class="ps-wrap ps-hero__inner"><div class="ps-hero__copy">
+    <h1 class="ps-display ps-display--md" id="hero-title">Weather &amp;<br><span class="ps-accent">Conditions</span></h1>
+    <p class="ps-lead">Current weather and aviation conditions for Palmer, Alaska.</p>
+  </div></div>
+</section>
+<section class="ps-section ps-sky">
+  <div class="ps-wrap ps-visitor">
+    <!--# include virtual="/partials/visitor-nav.html" -->
+    <div class="ps-visitor__main">
+
+      <div class="ps-callout" role="note"><svg class="ps-ico"><use href="#i-chute"/></svg><p><strong>Jumping decisions are made by authorized ASC staff.</strong> Weather is one factor &mdash; staff open, delay or close jumping based on real-time conditions, forecast trends, the airfield and overall safety. Nothing on this page sets our jumping status, and it is not a flight briefing.</p></div>
+      <div class="ps-wx-grid">
+        <div class="ps-panel" id="wx-now" aria-live="polite">
+          <h2 style="font-size:1.6rem">Current conditions &mdash; Palmer (PAAQ)</h2>
+          <div class="ps-wx-now"><div><div class="ps-wx-now__temp" id="wx-temp">&mdash;</div><div class="ps-wx-now__cond" id="wx-cond">Loading observation&hellip;</div></div>
+            <ul class="ps-wx-facts" id="wx-facts"></ul></div>
+          <p class="ps-wx-meta" id="wx-obs-meta"></p>
+        </div>
+        <div class="ps-grid" style="align-content:start">
+          <div class="ps-panel">
+            <h2 style="font-size:1.6rem">ASC jumping status</h2>
+            <div class="ps-status-card" id="wx-status" data-status="none"><span class="ps-dz__dot" aria-hidden="true"></span><span id="wx-status-text">Not reported</span></div>
+            <p class="ps-wx-meta" id="wx-status-meta">Set by ASC staff only. When nothing is reported, call <a href="tel:+19077154300">(907) 715-4300</a>.</p>
+          </div>
+          <div class="ps-panel">
+            <h2 style="font-size:1.6rem">Sunrise &amp; sunset</h2>
+            <ul class="ps-wx-facts" style="grid-template-columns:1fr" id="wx-sun"></ul>
+            <p class="ps-wx-meta">Calculated for Palmer Municipal Airport, Alaska time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ps-panel" aria-live="polite">
+        <h2 style="font-size:1.6rem">Aviation weather &mdash; PAAQ</h2>
+        <p class="ps-mb-0" style="color:var(--muted)">Latest METAR</p><code class="ps-raw" id="wx-metar">Loading&hellip;</code>
+        <p class="ps-mb-0" style="color:var(--muted);margin-top:12px">TAF</p><code class="ps-raw" id="wx-taf">Loading&hellip;</code>
+      </div>
+      <div class="ps-panel" aria-live="polite">
+        <h2 style="font-size:1.6rem">Forecast &mdash; Palmer, AK</h2>
+        <ul class="ps-forecast" id="wx-forecast"><li class="ps-skel">Loading forecast&hellip;</li></ul>
+        <p class="ps-wx-meta" id="wx-fc-meta"></p>
+      </div>
+      <div class="ps-panel">
+        <div class="ps-sources"><span><b>Observations &amp; TAF:</b> NOAA Aviation Weather Center (aviationweather.gov), station PAAQ</span><span><b>Forecast:</b> National Weather Service (weather.gov)</span><span><b>Detailed board:</b> <a href="/kiosk/weather.html">jump-day weather display</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!--# include virtual="/footer.html" -->
+<script src="/js/visitor-weather.js" defer></script>
+</body>
+</html>

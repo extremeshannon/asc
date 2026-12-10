@@ -10,13 +10,14 @@
   /* Current section highlight: <body data-asc-nav="tandem|asp|jumpers|prices|about|contact"> */
   var current = document.body.getAttribute("data-asc-nav");
   var alias = { services: "tandem", booking: "", learn: "asp", team: "about", faq: "about" };
+  if (!current && /^\/visitors(\/|$)/.test(location.pathname)) current = "visitors";
   if (current && alias.hasOwnProperty(current)) current = alias[current];
   if (current) {
     var item = nav.querySelector('[data-nav="' + current + '"]');
     if (item) item.classList.add("is-current");
   }
   var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  nav.querySelectorAll(".ps-nav__menu a, a.ps-nav__link").forEach(function (a) {
+  document.querySelectorAll(".ps-nav__menu a, a.ps-nav__link, .ps-subnav a").forEach(function (a) {
     if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
   });
 
@@ -92,31 +93,42 @@
       .catch(wxUnavailable);
   }
 
-  /* DZ status: set by staff in MalfunctionDZ, published to /_mdz/dz-status.json.
-     Shown only if staff updated it today (Alaska time); otherwise nothing is shown —
-     an old or missing status is never presented as "open". */
+  /* DZ status: set by staff in MalfunctionDZ (open / delayed / closed / announcement, with an
+     expiry) and published to /_mdz/dz-status.json. Shown only while unexpired; a missing,
+     expired or unreadable status shows nothing — it is never presented as "open".
+     Weather never sets this. */
+  var DZ_LABELS = { open: "DZ open", delayed: "DZ delayed", closed: "DZ closed", announcement: "DZ update" };
+  function applyDzStatus(s) {
+    if (!s || !s.status || !DZ_LABELS[s.status] || !s.updated_at) return null;
+    var now = Date.now();
+    if (s.expires_at) { var exp = new Date(s.expires_at); if (isNaN(exp) || exp.getTime() <= now) return null; }
+    else {
+      var day = function (d) { return d.toLocaleDateString("en-CA", { timeZone: "America/Anchorage" }); };
+      if (day(new Date(s.updated_at)) !== day(new Date())) return null; /* legacy file without expiry */
+    }
+    return s;
+  }
+  window.ASC = window.ASC || {};
+  window.ASC.dzStatus = fetch("/_mdz/dz-status.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(applyDzStatus)
+    .catch(function () { return null; });
   var dz = document.getElementById("ps-dz");
-  if (dz && window.fetch) {
-    fetch("/_mdz/dz-status.json", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (s) {
-        if (!s || !s.status || !s.updated_at) return;
-        var day = function (d) { return d.toLocaleDateString("en-CA", { timeZone: "America/Anchorage" }); };
-        var when = new Date(s.updated_at);
-        if (isNaN(when) || day(when) !== day(new Date())) return;
-        var label = { open: "DZ open", closed: "DZ closed", announcement: "DZ update" }[s.status];
-        if (!label) return;
-        dz.setAttribute("data-status", s.status);
-        document.getElementById("ps-dz-text").textContent = label;
-        dz.title = "Set by ASC staff at " + when.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Anchorage" }) + (s.announcement ? " — " + s.announcement : "");
-        dz.hidden = false;
-        if (s.announcement) {
-          document.getElementById("ps-notice-label").textContent = label + ":";
-          document.getElementById("ps-notice-text").textContent = s.announcement;
-          document.getElementById("ps-notice").hidden = false;
-        }
-      })
-      .catch(function () {});
+  if (dz) {
+    window.ASC.dzStatus.then(function (s) {
+      if (!s) return;
+      var label = DZ_LABELS[s.status];
+      var when = new Date(s.updated_at);
+      dz.setAttribute("data-status", s.status);
+      document.getElementById("ps-dz-text").textContent = label;
+      dz.title = "Set by ASC staff at " + when.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Anchorage" }) + (s.announcement ? " — " + s.announcement : "");
+      dz.hidden = false;
+      if (s.announcement) {
+        document.getElementById("ps-notice-label").textContent = label + ":";
+        document.getElementById("ps-notice-text").textContent = s.announcement;
+        document.getElementById("ps-notice").hidden = false;
+      }
+    });
   }
 
   /* Team filters (about page) */
