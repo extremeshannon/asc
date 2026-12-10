@@ -11,22 +11,81 @@
 </head>
 <body class="ps-body" data-asc-nav="services">
 <!--# include virtual="/nav.html" -->
-  <main class="ps-wrap" style="padding-top: 32px;">
+  <main class="ps-wrap ps-services-page" style="padding-top: 32px;">
     <div class="ps-section__head">
       <h1>Services</h1>
       <p>What we offer at Alaska Skydive Center.</p>
     </div>
-    <ul class="ps-services-list">
-      <li><strong>Tandem skydiving</strong> Eager to try skydiving but not sure it’s for you? Tandem is the perfect mix of excitement and safety with a trained professional. Optional separate camera flyer for video, and handycam + flyer packages for all angles and stills.</li>
-      <li><strong>Learn to skydive (ASP)</strong> Dreaming of unrestricted flight? Our Alaska Skydive Program builds skills jump by jump toward your USPA A license — with clear coaching and a welcoming crew.</li>
-      <li><strong>Fun jumpers</strong> Licensed skydivers: ASC is Alaska’s home for scenery, loads, and community. Check <a href="/prices#fun-jumpers">fun-jumper pricing</a>.</li>
-      <li><strong>Gift certificates</strong> Give the gift of flight — <a href="https://alaska.reservations.dizio.app/giftshop" target="_blank" rel="noopener noreferrer">buy online</a>.</li>
+    <ul class="ps-services-cards">
+      <li class="ps-services-card">
+        <figure class="ps-services-card__photo">
+          <button type="button" class="ps-services-card__zoom" data-full-src="/site-assets/gallery-01-tandem.jpg" data-caption="Tandem skydivers in freefall above Alaska" aria-label="View larger image: Tandem skydiving">
+            <img src="/site-assets/gallery-01-tandem.jpg" alt="Tandem skydivers in freefall above Alaska" width="900" height="600" loading="lazy" decoding="async">
+            <span class="ps-services-card__zoom-hint" aria-hidden="true">Click to enlarge</span>
+          </button>
+        </figure>
+        <div class="ps-services-card__body">
+          <h2 class="ps-services-card__title">Tandem skydiving</h2>
+          <p>Eager to try skydiving but not sure it&rsquo;s for you? Tandem is the perfect mix of excitement and safety with a trained professional. Optional separate camera flyer for video, and handycam + flyer packages for all angles and stills.</p>
+          <p class="ps-services-card__link"><a href="/freefall">Experience freefall &rarr;</a></p>
+        </div>
+      </li>
+      <li class="ps-services-card">
+        <figure class="ps-services-card__photo">
+          <button type="button" class="ps-services-card__zoom" data-full-src="/site-assets/gallery-03-solo.jpg" data-caption="Student skydiver under canopy during ASP training" aria-label="View larger image: Learn to skydive">
+            <img src="/site-assets/gallery-03-solo.jpg" alt="Student skydiver under canopy during ASP training" width="900" height="600" loading="lazy" decoding="async">
+            <span class="ps-services-card__zoom-hint" aria-hidden="true">Click to enlarge</span>
+          </button>
+        </figure>
+        <div class="ps-services-card__body">
+          <h2 class="ps-services-card__title">Learn to skydive (ASP)</h2>
+          <p>Dreaming of unrestricted flight? Our Alaska Skydive Program builds skills jump by jump toward your USPA A license &mdash; with clear coaching and a welcoming crew.</p>
+          <p class="ps-services-card__link"><a href="/asp">Alaska Skydive Program &rarr;</a></p>
+        </div>
+      </li>
+      <li class="ps-services-card">
+        <figure class="ps-services-card__photo">
+          <button type="button" class="ps-services-card__zoom" data-full-src="/site-assets/gallery-04-climbout.jpg" data-caption="Skydivers climbing out of the aircraft door" aria-label="View larger image: Fun jumpers">
+            <img src="/site-assets/gallery-04-climbout.jpg" alt="Skydivers climbing out of the aircraft door" width="900" height="600" loading="lazy" decoding="async">
+            <span class="ps-services-card__zoom-hint" aria-hidden="true">Click to enlarge</span>
+          </button>
+        </figure>
+        <div class="ps-services-card__body">
+          <h2 class="ps-services-card__title">Fun jumpers</h2>
+          <p>Licensed skydivers: ASC is Alaska&rsquo;s home for scenery, loads, and community. Check <a href="/prices#fun-jumpers">fun-jumper pricing</a>.</p>
+        </div>
+      </li>
+      <li class="ps-services-card">
+        <figure class="ps-services-card__photo">
+          <button type="button" class="ps-services-card__zoom" data-full-src="/site-assets/gallery-02-landing.jpg" data-caption="Happy tandem landing under canopy" aria-label="View larger image: Gift certificates">
+            <img src="/site-assets/gallery-02-landing.jpg" alt="Happy tandem landing under canopy" width="900" height="600" loading="lazy" decoding="async">
+            <span class="ps-services-card__zoom-hint" aria-hidden="true">Click to enlarge</span>
+          </button>
+        </figure>
+        <div class="ps-services-card__body">
+          <h2 class="ps-services-card__title">Gift certificates</h2>
+          <p>Give the gift of flight &mdash; <a href="https://alaska.reservations.dizio.app/giftshop" target="_blank" rel="noopener noreferrer">buy online</a>.</p>
+        </div>
+      </li>
     </ul>
     <p class="ps-about-cta-row">
-      <a href="/booking" class="ps-btn ps-btn--primary">Book now</a>
+      <a href="https://alaska.reservations.dizio.app/" class="ps-btn ps-btn--primary" target="_blank" rel="noopener noreferrer">Book now</a>
       <a href="/prices" class="ps-btn ps-btn--ghost">Prices</a>
     </p>
   </main>
+
+  <div class="ps-lightbox" id="ps-services-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button type="button" class="ps-lightbox__backdrop" aria-label="Close"></button>
+    <div class="ps-lightbox__panel">
+      <button type="button" class="ps-lightbox__close" aria-label="Close">&times;</button>
+      <figure class="ps-lightbox__figure">
+        <img class="ps-lightbox__img" src="" alt="">
+        <figcaption class="ps-lightbox__caption"></figcaption>
+      </figure>
+    </div>
+  </div>
+
 <!--# include virtual="/footer.html" -->
+  <script src="/js/services-lightbox.js" defer></script>
 </body>
 </html>

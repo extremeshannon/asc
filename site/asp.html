@@ -24,21 +24,45 @@
         <h2 id="asp-what">What is ASP?</h2>
         <p>The Alaska Skydive Program is our structured path toward jumping on your own gear and earning your USPA A license.</p>
       </div>
-      <ul class="ps-asp-summary">
-        <li><strong>Ground school &amp; drills</strong> — learn equipment, emergency procedures, and body position before you leave the plane solo.</li>
-        <li><strong>Instructor-supported jumps</strong> — early levels are done with USPA-rated coaches in the air and on the radio under canopy.</li>
-        <li><strong>Skills that stack</strong> — each jump adds clear goals: stability, turns, awareness, and safe patterns until you are cleared for more freedom.</li>
-        <li><strong>Community</strong> — you train alongside staff and fun jumpers who remember their first solos and want you to succeed.</li>
-      </ul>
+      <div class="ps-asp-media">
+        <article class="ps-services-card">
+          <figure class="ps-services-card__photo">
+            <button type="button" class="ps-services-card__zoom" data-full-src="/site-assets/photos/asp/asp2.jpg" data-caption="ASP training at Alaska Skydive Center" aria-label="View larger image: ASP training">
+              <img src="/site-assets/photos/asp/asp2.jpg" alt="ASP student training at Alaska Skydive Center" width="900" height="600" loading="lazy" decoding="async">
+              <span class="ps-services-card__zoom-hint" aria-hidden="true">Click to enlarge</span>
+            </button>
+          </figure>
+          <div class="ps-services-card__body">
+            <ul class="ps-asp-summary">
+              <li><strong>Ground school &amp; drills</strong> — learn equipment, emergency procedures, and body position before you leave the plane solo.</li>
+              <li><strong>Instructor-supported jumps</strong> — early levels are done with USPA-rated coaches in the air and on the radio under canopy.</li>
+              <li><strong>Skills that stack</strong> — each jump adds clear goals: stability, turns, awareness, and safe patterns until you are cleared for more freedom.</li>
+              <li><strong>Community</strong> — you train alongside staff and fun jumpers who remember their first solos and want you to succeed.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </section>
     <section class="ps-asp-section ps-wrap ps-asp-section--steps" aria-labelledby="asp-steps">
       <div class="ps-section__head"><h2 id="asp-steps">How it works (simple version)</h2></div>
-      <ol class="ps-asp-steps">
-        <li><span class="ps-asp-steps__num">1</span><div><strong>Three tandems</strong><span>Get comfortable with the aircraft, altitude, and canopy ride.</span></div></li>
-        <li><span class="ps-asp-steps__num">2</span><div><strong>Talk with us</strong><span>We review your log, goals, and the next available ASP class or first-jump dates.</span></div></li>
-        <li><span class="ps-asp-steps__num">3</span><div><strong>Ground training</strong><span>Classroom and practical prep so you know the gear and the plan for jump one.</span></div></li>
-        <li><span class="ps-asp-steps__num">4</span><div><strong>Progressive solo jumps</strong><span>Coach jumps and clear standards until you are cleared to jump with other licensed skydivers.</span></div></li>
-      </ol>
+      <div class="ps-asp-media ps-asp-media--reverse">
+        <article class="ps-services-card">
+          <figure class="ps-services-card__photo">
+            <button type="button" class="ps-services-card__zoom" data-full-src="/site-assets/photos/asp/asp3.jpg" data-caption="ASP coaching jump at Alaska Skydive Center" aria-label="View larger image: ASP coaching jump">
+              <img src="/site-assets/photos/asp/asp3.jpg" alt="ASP coaching jump at Alaska Skydive Center" width="900" height="600" loading="lazy" decoding="async">
+              <span class="ps-services-card__zoom-hint" aria-hidden="true">Click to enlarge</span>
+            </button>
+          </figure>
+          <div class="ps-services-card__body">
+            <ol class="ps-asp-steps">
+              <li><span class="ps-asp-steps__num">1</span><div><strong>Three tandems</strong><span>Get comfortable with the aircraft, altitude, and canopy ride.</span></div></li>
+              <li><span class="ps-asp-steps__num">2</span><div><strong>Talk with us</strong><span>We review your log, goals, and the next available ASP class or first-jump dates.</span></div></li>
+              <li><span class="ps-asp-steps__num">3</span><div><strong>Ground training</strong><span>Classroom and practical prep so you know the gear and the plan for jump one.</span></div></li>
+              <li><span class="ps-asp-steps__num">4</span><div><strong>Progressive solo jumps</strong><span>Coach jumps and clear standards until you are cleared to jump with other licensed skydivers.</span></div></li>
+            </ol>
+          </div>
+        </article>
+      </div>
     </section>
     <section class="ps-asp-section ps-wrap" aria-labelledby="asp-packages">
       <div class="ps-section__head">
@@ -52,12 +76,24 @@
         <p>Book your tandem to get started, or reach out if you have already done tandems elsewhere.</p>
       </div>
       <p class="ps-asp-cta-row">
-        <a href="/booking" class="ps-btn ps-btn--primary">Book a tandem</a>
+        <a href="https://alaska.reservations.dizio.app/" class="ps-btn ps-btn--primary" target="_blank" rel="noopener noreferrer">Book a tandem</a>
         <a href="/prices" class="ps-btn ps-btn--ghost">View prices</a>
         <a href="/" class="ps-btn ps-btn--ghost">Home</a>
       </p>
     </section>
   </main>
+
+  <div class="ps-lightbox" id="ps-services-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button type="button" class="ps-lightbox__backdrop" aria-label="Close"></button>
+    <div class="ps-lightbox__panel">
+      <button type="button" class="ps-lightbox__close" aria-label="Close">&times;</button>
+      <figure class="ps-lightbox__figure">
+        <img class="ps-lightbox__img" src="" alt="">
+        <figcaption class="ps-lightbox__caption"></figcaption>
+      </figure>
+    </div>
+  </div>
 <!--# include virtual="/footer.html" -->
+  <script src="/js/services-lightbox.js" defer></script>
 </body>
 </html>
