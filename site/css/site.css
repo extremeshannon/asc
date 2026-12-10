@@ -640,3 +640,85 @@ body.ps-lightbox-open { overflow: hidden; }
 .ps-journey h3 { font-size: 1.4rem; margin: 2px 0 4px; }
 .ps-journey p { margin: 0; color: #e3ebf2; }
 .ps-panel a[href^="mailto:"], .ps-panel a[href^="tel:"] { overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   Density pass (2026-12-10) — bring scale and rhythm closer to the approved
+   mockups (ASC-001/002): compact hero, cards overlapping the hero, tighter
+   panels and smaller display type. Body text stays ≥15px for readability.
+   ========================================================================== */
+body.ps-body { font-size: 15px; }
+:root { --header-h: 76px; }
+.ps-brand__logo { width: clamp(140px, 12.5vw, 188px); }
+.ps-nav__link { font-size: 1.06rem; padding: 8px 5px; }
+.ps-top__book { font-size: 1.12rem; min-height: 46px; }
+
+.ps-display { font-size: clamp(2.6rem, 5.2vw, 4.9rem); margin-bottom: 12px; }
+.ps-display--md { font-size: clamp(2.2rem, 4.2vw, 3.9rem); }
+.ps-brush { font-family: "Permanent Marker", var(--font-display); font-style: normal; font-weight: 400; letter-spacing: .01em; display: inline-block; transform: rotate(-4deg) translateY(.04em); font-size: 1.08em; line-height: .9; }
+.ps-eyebrow { font-size: clamp(.85rem, 1vw, 1rem); margin-bottom: 6px; }
+.ps-lead { font-size: clamp(1rem, 1.15vw, 1.1rem); max-width: 31em; }
+.ps-hero__inner { min-height: clamp(360px, 31vw, 470px); padding-block: clamp(26px, 3.6vw, 46px) clamp(26px, 3.4vw, 42px); }
+.ps-hero--short .ps-hero__inner { min-height: clamp(260px, 22vw, 330px); }
+.ps-hero__cta { margin-top: 18px; gap: 12px 14px; }
+.ps-btn { font-size: 1.08rem; min-height: 44px; }
+.ps-btn--lg { font-size: 1.18rem; min-height: 50px; }
+.ps-features { margin-top: 20px; max-width: 640px; }
+.ps-feature .ps-ico { width: 28px; height: 28px; }
+.ps-feature b { font-size: 1rem; }
+.ps-feature small { font-size: .78rem; }
+
+.ps-section { padding-block: clamp(22px, 3vw, 40px); }
+.ps-section--tight { padding-block: clamp(14px, 2vw, 24px); }
+.ps-panel { padding: clamp(14px, 1.6vw, 20px); }
+.ps-h2 { font-size: clamp(1.55rem, 2.5vw, 2.15rem); }
+.ps-h2--rule::before, .ps-h2--rule::after { flex-basis: 110px; }
+.ps-grid { gap: clamp(12px, 1.4vw, 18px); }
+
+/* Home: service cards sit on the bottom of the hero, as in ASC-001 */
+.ps-hero--overlap .ps-hero__inner { padding-bottom: clamp(120px, 11vw, 150px); }
+.ps-overlap { position: relative; z-index: 2; margin-top: clamp(-130px, -9vw, -100px); }
+@media (max-width: 860px) {
+  .ps-hero--overlap .ps-hero__inner { padding-bottom: 28px; }
+  .ps-overlap { margin-top: 0; }
+}
+.ps-card { min-height: 190px; }
+.ps-card__title { font-size: clamp(1.4rem, 1.8vw, 1.75rem); }
+.ps-card__text { font-size: .85rem; }
+.ps-card__body { padding: 14px 64px 16px 18px; }
+.ps-card__go { width: 34px; height: 34px; bottom: 18px; right: 16px; }
+
+/* Stats + CTA band: one compact band like the mockup */
+.ps-stats { padding-block: 22px 16px; }
+.ps-stat .ps-ico { width: 32px; height: 32px; }
+.ps-stat b { font-size: clamp(1.3rem, 2vw, 1.75rem); }
+.ps-stat span { font-size: .92rem; }
+.ps-cta { padding-block: 14px 30px; }
+.ps-cta h2 { font-size: clamp(1.7rem, 2.8vw, 2.4rem); }
+.ps-cta p { font-size: 1rem; }
+
+/* Packages / steps / FAQ / tiles: compact */
+.ps-pkg__head { min-height: 118px; padding: 10px 14px; }
+.ps-pkg__head h3 { font-size: 1.45rem; }
+.ps-pkg__body { padding: 12px 14px 14px; gap: 10px; }
+.ps-pkg .ps-checks { font-size: .88rem; }
+.ps-pkg__price b { font-size: 1.7rem; }
+.ps-steps { gap: 22px; }
+.ps-step > img { height: 120px; }
+.ps-step__title { font-size: 1.3rem; }
+.ps-step p { font-size: .86rem; }
+.ps-faq summary { font-size: clamp(1.05rem, 1.4vw, 1.25rem); padding: 11px 16px; }
+.ps-tile { font-size: 1.25rem; padding: 16px 18px; }
+.ps-tile .ps-ico { width: 38px; height: 38px; }
+.ps-checks { gap: 7px; }
+.ps-price-package h3 { font-size: 1.4rem; }
+.ps-price-package__amt { font-size: 1.7rem !important; }
+.ps-mountains::before { background-size: 100% 62%; }
+.ps-hero:not(.ps-hero--short):not(.ps-hero--overlap) .ps-hero__inner { min-height: clamp(330px, 27vw, 420px); }
+/* Experience band (ASC-002-01): title box + steps in one row */
+.ps-band { display: grid; grid-template-columns: minmax(150px, 190px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px; border-radius: var(--radius); border: 1px solid var(--line-strong); background: linear-gradient(160deg, rgba(16,54,83,.9), rgba(6,29,53,.95)); box-shadow: var(--shadow); }
+.ps-band__title { margin: 0 0 0 6px; font-size: clamp(1.7rem, 2.4vw, 2.2rem); }
+.ps-steps--band { list-style: none; margin: 0; padding: 0; gap: 18px; }
+.ps-steps--band .ps-step > img { height: 104px; }
+.ps-steps--band .ps-step:not(:last-child)::after { right: -17px; top: 62px; font-size: 2rem; }
+@media (max-width: 1100px) { .ps-band { grid-template-columns: 1fr; } .ps-band__title br { display: none; } }
+#experience { padding-top: 0; }
