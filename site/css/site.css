@@ -1029,3 +1029,20 @@ a.ps-card:hover { border-color: #fff; box-shadow: 0 0 0 1px rgba(2, 14, 30, .75)
 .ps-hero--flip .ps-hero__media { inset: 0 var(--hero-left, 30%) 0 0; }
 @media (max-width: 860px) { .ps-hero--flip .ps-hero__media { inset: 0 0 auto 0; } }
 @media (max-width: 860px) { .ps-hero--home .ps-hero__inner { padding-top: clamp(170px, 50vw, 300px); } }
+.dp-pricelist .ps-price-table { background: none; border: 0; box-shadow: none; padding: 0; }
+.dp-pricelist .ps-price-table li { padding: 8px 0; font-size: .95rem; }
+/* Polish: staff profile without a photo shows DZ art, not an empty box */
+.ps-team-profile__photo-wrap:not(:has(img)) { background: linear-gradient(180deg, rgba(6,18,38,.05), rgba(6,18,38,.55)), url(/site-assets/art/hero-team.jpg) 70% center/cover; }
+.ps-team-profile { padding-top: 28px; padding-bottom: 64px; min-height: 52vh; }
+.ps-team-profile h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+/* Polish: 404 and staff sign-in get the art backdrop */
+.ps-404 { position: relative; padding-block: clamp(120px, 16vw, 200px); background: linear-gradient(180deg, rgba(6,18,38,.72), rgba(6,18,38,.95)), url(/site-assets/art/hero-home.jpg) center 30%/cover; }
+.ps-404 .ps-h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+/* Polish: Prices page */
+.ps-prices .ps-pkg__price, .ps-prices .ps-price-package__amt { justify-content: center; text-align: center; padding: 10px 14px; }
+.ps-prices .ps-pkg__price b, .ps-prices .ps-price-package__amt { font-size: clamp(1.9rem, 2.4vw, 2.4rem); text-shadow: 0 0 18px rgba(255,121,0,.35); }
+.ps-prices .ps-price-alacarte-rows li, .ps-prices .ps-price-table li { font-size: 1rem; padding-block: 11px; }
+.ps-prices .ps-price-alacarte-rows li span:last-child, .ps-prices .ps-price-table li span:last-child { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 1.35rem; }
+.ps-prices h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+.ps-prices__note { margin: 26px 0 0; color: var(--muted, #b8c7da); font-size: .95rem; }
+.ps-prices { padding-bottom: 40px; }

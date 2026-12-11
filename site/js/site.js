@@ -172,7 +172,7 @@
 /* Prices page photos come from SkyForge uploads; while those files are missing on the
    server, show mockup art instead of a broken image. */
 (function () {
-  var FALLBACK = ["/site-assets/art/hero-pricing.jpg", "/site-assets/art/hero-asp.jpg", "/site-assets/art/card-home-jumpers.jpg", "/site-assets/art/fleet-n1372v.jpg"];
+  var FALLBACK = ["/site-assets/art/hero-tandem-solo.jpg", "/site-assets/art/hero-asp.jpg", "/site-assets/art/card-home-jumpers.jpg", "/site-assets/art/fleet-n1372v.jpg"];
   document.querySelectorAll(".ps-prices-photo__zoom img").forEach(function (img, i) {
     function fb() {
       if (img.getAttribute("data-fb")) return;

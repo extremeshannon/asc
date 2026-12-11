@@ -209,7 +209,10 @@ pages["jumpers/tickets.html"] = page(
       </div>
       <p class="dp-note">Prices are published from our price list and can change &mdash; see all <a href="/prices#fun-jumpers">fun-jumper prices</a>.</p>
     </div>""",
-           f"""<div class="ps-panel">
+           f"""<div class="ps-grid" style="gap:16px;align-content:start"><div class="ps-panel dp-pricelist">
+      <h2 class="ps-h2" style="font-size:1.7rem">All lift tickets &amp; services<span class="ps-underline"></span></h2>
+      <!--# include virtual="/_mdz/prices-section/fun-jumpers.html" -->
+    </div><div class="ps-panel">
       <h2 class="ps-h2" style="font-size:1.7rem">Key info<span class="ps-underline"></span></h2>
       <ul class="ps-checks">
         <li>For licensed skydivers</li>
@@ -219,7 +222,7 @@ pages["jumpers/tickets.html"] = page(
         <li>Weather and staff decide when we jump</li>
         <li>Questions? Call manifest at {PHONE}</li>
       </ul>
-    </div>"""),
+    </div></div>"""),
     cta("Ready to jump?", "Check today&rsquo;s DZ status, grab a lift ticket and get on the next load.",
         btn("/jumpers/manifest", "DZ status &amp; manifest", "cal")),
 )
