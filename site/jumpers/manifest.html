@@ -29,9 +29,7 @@
   </div>
 </section>
 <section class="ps-section ps-sky">
-  <div class="ps-wrap dp-layout dp-layout--3">
-    <!--# include virtual="/partials/jumper-links.html" -->
-    <div class="ps-grid" style="gap:16px">
+  <div class="ps-wrap ps-grid" style="gap:16px">
       <div class="dp-status">
         <div class="ps-panel dp-tile">
           <h2>DZ status</h2>
@@ -48,31 +46,38 @@
           <div class="dp-tile__big"><svg class="ps-ico ps-ico--o"><use href="#i-sock"/></svg><span id="mf-wind" class="ps-skel">Loading&hellip;</span></div>
           <p id="mf-obs">Surface wind at Palmer</p>
         </div>
-      </div>
-      <div class="ps-panel">
-        <div class="dp-head"><h2 class="ps-h2">Upcoming loads<span class="ps-underline"></span></h2><p class="ps-kicker">Published by manifest</p></div>
-        <div id="mf-loads" data-state="loading">
-          <div class="ps-empty" id="mf-loads-empty"><svg class="ps-ico"><use href="#i-cal"/></svg><p>The live load board isn&rsquo;t published online yet. Manifest on site, or call <a href="tel:+19077154300">(907) 715-4300</a> to get on a load.</p></div>
+        <div class="ps-panel dp-tile dp-tile--plane">
+          <h2>Aircraft</h2>
+          <div class="dp-glow-img"><img src="/site-assets/art/fleet-n4794f.jpg" alt="Cessna 206 N4794F" loading="lazy"></div>
+          <p><b>N4794F &amp; N1372V</b> &middot; Cessna 206s, 5 jumpers per load. <a href="/jumpers/aircraft">More &rarr;</a></p>
         </div>
       </div>
-      <div class="ps-panel">
-        <div class="dp-head"><h2 class="ps-h2">Operational announcements<span class="ps-underline"></span></h2><p class="ps-kicker">From ASC staff</p></div>
-        <div id="mf-ann"><div class="ps-empty"><svg class="ps-ico"><use href="#i-mega"/></svg><p>No announcements posted today.</p></div></div>
+      <div class="dp-split">
+        <div class="ps-grid" style="gap:16px">
+          <div class="ps-panel">
+            <div class="dp-head"><h2 class="ps-h2">Upcoming loads<span class="ps-underline"></span></h2><p class="ps-kicker">Published by manifest</p></div>
+            <div id="mf-loads" data-state="loading">
+              <div class="ps-empty" id="mf-loads-empty"><svg class="ps-ico"><use href="#i-cal"/></svg><p>The live load board isn&rsquo;t published online yet. Manifest on site, or call <a href="tel:+19077154300">(907) 715-4300</a> to get on a load.</p></div>
+            </div>
+          </div>
+          <div class="ps-panel">
+            <div class="dp-head"><h2 class="ps-h2">Operational announcements<span class="ps-underline"></span></h2><p class="ps-kicker">From ASC staff</p></div>
+            <div id="mf-ann"><div class="ps-empty"><svg class="ps-ico"><use href="#i-mega"/></svg><p>No announcements posted today.</p></div></div>
+          </div>
+        </div>
+        <div class="ps-grid" style="gap:16px;align-content:start">
+          <div class="ps-panel ps-panel--orange">
+            <h2 class="ps-h2" style="font-size:1.6rem">Get on a load<span class="ps-underline"></span></h2>
+            <ul class="ps-checks"><li>Check in at manifest with your license and logbook.</li><li>Buy your lift ticket (from <!--# include virtual="/_mdz/price/lift_cessna.html" -->).</li><li>Listen for your load call.</li></ul>
+            <div class="ps-actions" style="margin-top:14px"><a class="ps-btn ps-btn--primary ps-btn--block" href="tel:+19077154300"><svg class="ps-ico"><use href="#i-phone"/></svg>Call manifest</a><a class="ps-btn ps-btn--ghost ps-btn--block" href="/jumpers/tickets"><svg class="ps-ico"><use href="#i-ticket"/></svg>Jump tickets</a></div>
+          </div>
+          <div class="ps-panel">
+            <h2 class="ps-h2" style="font-size:1.6rem">Jump-day weather<span class="ps-underline"></span></h2>
+            <p>Live PAAQ observations, the forecast and winds aloft on the same board we run at the DZ.</p>
+            <a class="ps-btn ps-btn--ghost ps-btn--block" href="/kiosk/weather.html"><svg class="ps-ico"><use href="#i-cloud"/></svg>Open weather board</a>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="ps-grid" style="gap:16px">
-      <div class="ps-panel">
-        <h2 class="ps-h2" style="font-size:1.6rem">Aircraft<span class="ps-underline"></span></h2>
-        <div class="dp-glow-img" style="aspect-ratio:16/10"><img src="/site-assets/art/fleet-n4794f.jpg" alt="Cessna 206 N4794F" loading="lazy"></div>
-        <p style="margin:10px 0 0"><b>N4794F &amp; N1372V</b> &mdash; Cessna 206s, 5 jumpers per load.</p>
-        <p class="ps-mb-0"><a href="/jumpers/aircraft">Aircraft &amp; facilities &rarr;</a></p>
-      </div>
-      <div class="ps-panel ps-panel--orange">
-        <h2 class="ps-h2" style="font-size:1.6rem">Get on a load</h2>
-        <ul class="ps-checks"><li>Check in at manifest with your license and logbook.</li><li>Buy your lift ticket (from <!--# include virtual="/_mdz/price/lift_cessna.html" -->).</li><li>Listen for your load call.</li></ul>
-        <a class="ps-btn ps-btn--primary ps-btn--block" href="tel:+19077154300"><svg class="ps-ico"><use href="#i-phone"/></svg>Call manifest</a>
-      </div>
-    </div>
   </div>
 </section>
 <div class="ps-mountains">
