@@ -17,7 +17,7 @@
     if (item) item.classList.add("is-current");
   }
   var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  document.querySelectorAll(".ps-nav__menu a, a.ps-nav__link, .ps-subnav a").forEach(function (a) {
+  document.querySelectorAll(".ps-nav__menu a, a.ps-nav__link, .ps-subnav a, .ps-quicklinks a, .dp-tabs a").forEach(function (a) {
     if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
   });
 

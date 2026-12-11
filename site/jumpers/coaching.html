@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching &amp; Skills Development — Alaska Skydive Center</title>
+<meta name="description" content="Coach jumps with Alaska Skydive Center staff for licensed skydivers who want to refine their skills and progress.">
+<meta name="theme-color" content="#061d35">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=20261211">
+</head>
+<body class="ps-body" data-asc-nav="jumpers">
+<!--# config errmsg="" -->
+<!--# include virtual="/nav.html" -->
+<main id="main">
+<section class="ps-hero ps-hero--art" aria-labelledby="hero-title" style="--hero-pos: 50% 40%">
+  <div class="ps-hero__bg" aria-hidden="true"></div>
+  <div class="ps-hero__media"><img src="/site-assets/art/hero-coaching.jpg" alt="Skydivers flying together in freefall over a braided Alaska river" width="974" height="488" fetchpriority="high"></div>
+  <div class="ps-wrap ps-hero__inner">
+    <div class="ps-hero__copy">
+      <p class="ps-eyebrow"><span>Experienced jumpers</span></p>
+      <h1 class="ps-display ps-display--md" id="hero-title">Coaching &amp;<br><span class="ps-accent">Skills development</span></h1>
+      <span class="ps-hero__swoosh" aria-hidden="true"></span>
+      <p class="ps-lead">Refine your skills. Build new ones. Progress with a coach in an amazing Alaska setting.</p>
+      <div class="ps-hero__cta"><a class="ps-btn ps-btn--primary ps-btn--lg" href="tel:+19077154300"><svg class="ps-ico"><use href="#i-phone"/></svg>Book a coach jump<svg class="ps-ico"><use href="#i-arrow"/></svg></a><a class="ps-btn ps-btn--ghost ps-btn--lg" href="#coaches"><svg class="ps-ico"><use href="#i-group"/></svg>Our coaches</a></div>
+    </div>
+  </div>
+</section>
+<section class="ps-section ps-sky">
+  <div class="ps-wrap dp-layout">
+    <!--# include virtual="/partials/jumper-links.html" -->
+    <div class="ps-grid" style="gap:16px">
+      <div class="ps-grid ps-grid--2">
+        <div class="ps-panel">
+          <h2 class="ps-h2" style="font-size:1.7rem">Coach jumps<span class="ps-underline"></span></h2>
+          <div class="ps-grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center">
+            <ul class="ps-checks"><li>Jump with a coach from our staff</li><li>Work on the skills you choose</li><li>Debrief on the ground after the jump</li><li>A coach jump is <!--# include virtual="/_mdz/price/coach.html" --></li></ul>
+            <div class="dp-glow-img" style="aspect-ratio:4/3"><img src="/site-assets/art/coach-overview.jpg" alt="" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="ps-panel">
+          <h2 class="ps-h2" style="font-size:1.7rem">Things to work on<span class="ps-underline"></span></h2>
+          <div class="dp-cat">
+            <div><svg class="ps-ico"><use href="#i-flyer"/></svg><p><b>Body flight</b><span>Fall rate, movement and control.</span></p></div>
+            <div><svg class="ps-ico"><use href="#i-group"/></svg><p><b>Group skills</b><span>Approaches, docks and breakoff.</span></p></div>
+            <div><svg class="ps-ico"><use href="#i-chute"/></svg><p><b>Canopy skills</b><span>Patterns and landing accuracy.</span></p></div>
+            <div><svg class="ps-ico"><use href="#i-bars"/></svg><p><b>Getting current</b><span>A coach jump after time off.</span></p></div>
+          </div>
+        </div>
+      </div>
+      <div class="ps-panel">
+        <div class="dp-head"><h2 class="ps-h2">Skills progression<span class="ps-underline"></span></h2><p class="ps-kicker">A clear path forward</p></div>
+        <div class="dp-chevrons"><span>Refine fundamentals</span><span>Build consistency</span><span>Expand skills</span><span>Set new goals</span></div>
+      </div>
+      <div class="ps-panel" id="coaches">
+        <div class="dp-head"><h2 class="ps-h2">Meet our coaches<span class="ps-underline"></span></h2><p class="ps-kicker">From our team</p></div>
+        <ul class="dp-coaches" id="dp-coaches" data-state="loading"></ul>
+        <div class="ps-empty" id="dp-coaches-empty" hidden><svg class="ps-ico"><use href="#i-group"/></svg><p>See our whole team on the <a href="/about#team">About page</a>.</p></div>
+        <div hidden id="dp-team-src"><!--# include virtual="/_mdz/team-list.html" --></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="ps-mountains">
+  <section class="ps-cta ps-cta--art" aria-labelledby="cta-h">
+    <div class="ps-wrap ps-cta__inner">
+      <div><h2 id="cta-h"><span class="ps-dash" aria-hidden="true"></span>Develop your skills in Alaska<span class="ps-dash" aria-hidden="true"></span></h2><p>Call manifest to book a coach jump.</p></div>
+      <div class="ps-cta__actions"><a class="ps-btn ps-btn--primary ps-btn--lg" href="tel:+19077154300"><svg class="ps-ico"><use href="#i-phone"/></svg>Book a coach jump<svg class="ps-ico"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+</div>
+</main>
+<!--# include virtual="/footer.html" -->
+<script src="/js/coaches.js?v=20261211" defer></script>
+</body>
+</html>
