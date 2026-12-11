@@ -17,7 +17,7 @@
     if (item) item.classList.add("is-current");
   }
   var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  document.querySelectorAll(".ps-nav__menu a, a.ps-nav__link, .ps-subnav a, .ps-quicklinks a, .dp-tabs a").forEach(function (a) {
+  document.querySelectorAll(".ps-nav__menu a, a.ps-nav__link, .ps-subnav a, .ps-quicklinks a, .dp-tabs a, .dp-more a").forEach(function (a) {
     if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
   });
 
@@ -72,26 +72,33 @@
      No DZ open/closed status is shown: there is no verified source for it yet. */
   var wx = document.getElementById("ps-wx");
   var wxTemp = document.getElementById("ps-wx-temp");
-  function wxUnavailable() { if (!wx) return; wx.setAttribute("data-state", "unavailable"); wxTemp.textContent = "Weather unavailable"; wx.title = "Current observation unavailable — open jump-day weather"; }
-  if (wx && window.fetch) {
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
-    fetch("/kiosk-awc/metar?ids=PAAQ&format=json", { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) {
-        clearTimeout(timer);
-        var m = Array.isArray(data) ? data[0] : null;
-        if (!m || typeof m.temp !== "number") return wxUnavailable();
-        var obs = m.obsTime ? new Date(m.obsTime * 1000) : (m.reportTime ? new Date(m.reportTime) : null);
-        if (obs && Date.now() - obs.getTime() > 3 * 3600 * 1000) return wxUnavailable(); /* stale */
-        var f = Math.round(m.temp * 9 / 5 + 32);
-        wxTemp.textContent = f + "°F";
-        wx.setAttribute("data-state", "ok");
-        var t = obs ? obs.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Anchorage" }) : "";
-        wx.title = "PAAQ METAR " + (t ? "at " + t + " AKST" : "") + (m.rawOb ? " — " + m.rawOb : "");
-      })
-      .catch(wxUnavailable);
+  function wxUnavailable() { if (!wx) return; wx.setAttribute("data-state", "unavailable"); wxTemp.textContent = "Palmer weather"; wx.title = "Current observation unavailable — open jump-day weather"; }
+  /* Try up to three times (the aviationweather.gov feed is sometimes slow or briefly down),
+     then fall back to a plain "Palmer weather" link — never a guessed value. */
+  function wxShow(data) {
+    var m = Array.isArray(data) ? data[0] : null;
+    if (!m || typeof m.temp !== "number") throw new Error("no obs");
+    var obs = m.obsTime ? new Date(m.obsTime * 1000) : (m.reportTime ? new Date(m.reportTime) : null);
+    if (obs && Date.now() - obs.getTime() > 3 * 3600 * 1000) throw new Error("stale");
+    var f = Math.round(m.temp * 9 / 5 + 32);
+    wxTemp.textContent = f + "\u00b0F";
+    wx.setAttribute("data-state", "ok");
+    var t = obs ? obs.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Anchorage" }) : "";
+    wx.title = "PAAQ METAR " + (t ? "at " + t + " AKST" : "") + (m.rawOb ? " \u2014 " + m.rawOb : "");
   }
+  function wxTry(attempt) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+    fetch("/kiosk-awc/metar?ids=PAAQ&format=json" + (attempt ? "&r=" + attempt : ""), { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) { clearTimeout(timer); wxShow(data); })
+      .catch(function () {
+        clearTimeout(timer);
+        if (attempt < 2) setTimeout(function () { wxTry(attempt + 1); }, 2500 * (attempt + 1));
+        else wxUnavailable();
+      });
+  }
+  if (wx && window.fetch) wxTry(0);
 
   /* DZ status: set by staff in MalfunctionDZ (open / delayed / closed / announcement, with an
      expiry) and published to /_mdz/dz-status.json. Shown only while unexpired; a missing,
@@ -160,4 +167,21 @@
   }
   openHash();
   window.addEventListener("hashchange", openHash);
+})();
+
+/* Prices page photos come from SkyForge uploads; while those files are missing on the
+   server, show mockup art instead of a broken image. */
+(function () {
+  var FALLBACK = ["/site-assets/art/hero-pricing.jpg", "/site-assets/art/hero-asp.jpg", "/site-assets/art/card-home-jumpers.jpg", "/site-assets/art/fleet-n1372v.jpg"];
+  document.querySelectorAll(".ps-prices-photo__zoom img").forEach(function (img, i) {
+    function fb() {
+      if (img.getAttribute("data-fb")) return;
+      img.setAttribute("data-fb", "1");
+      img.src = FALLBACK[i % FALLBACK.length];
+      var b = img.closest("button");
+      if (b) b.setAttribute("data-full-src", img.src);
+    }
+    img.addEventListener("error", fb);
+    if (img.complete && img.naturalWidth === 0) fb();
+  });
 })();

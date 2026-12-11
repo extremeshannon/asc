@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(sys.argv[1])
-V = "20261211"
+V = "20261212"
 PHONE = '<a href="tel:+19077154300">(907) 715-4300</a>'
 BOOK = "https://alaska.reservations.dizio.app/"
 
@@ -44,6 +44,7 @@ def page(slug, title, desc, nav, hero, body, cta, scripts=""):
 <main id="main">
 {hero}
 {body}
+{"" if slug == "jumpers" else MORE}
 {cta}
 </main>
 <!--# include virtual="/footer.html" -->
@@ -95,7 +96,8 @@ def head(h2, kicker):
     return f"""<div class="dp-head"><h2 class="ps-h2">{h2}<span class="ps-underline"></span></h2><p class="ps-kicker">{kicker}</p></div>"""
 
 
-QUICK = '<!--# include virtual="/partials/jumper-links.html" -->'
+MORE = '<!--# include virtual="/partials/more-jumpers.html" -->'
+QUICK = ''  # one navigation: header menu only (2026-12-11)
 ART = "/site-assets/art/"
 
 
@@ -337,7 +339,7 @@ TABS = [("/jumpers", "Overview"), ("/jumpers/visiting", "Visiting jumpers"), ("/
         ("/jumpers/aircraft", "Aircraft &amp; facilities"), ("/jumpers/manifest", "Manifest &amp; DZ status"),
         ("/jumpers/requirements", "License &amp; requirements"), ("/jumpers/coaching", "Coaching &amp; skills"),
         ("/jumpers/rules", "Rules &amp; procedures"), ("/jumpers/faq", "FAQs")]
-TABBAR = '<nav class="dp-tabs" aria-label="Jumper pages">' + "".join(f'<a href="{h}">{t}</a>' for h, t in TABS) + "</nav>"
+TABBAR = ''
 
 
 def info(icon, title, img, items):
@@ -472,9 +474,8 @@ pages["jumpers/faq.html"] = page(
          [btn("/contact", "Contact the DZ", "mail"), btn("/jumpers/manifest", "DZ status", "cal", "ghost", False)],
          pos="50% 50%", flip=True, w=1096, h=440),
     f"""<section class="ps-section ps-sky">
-  <div class="ps-wrap dp-layout">
+  <div class="ps-wrap dp-layout dp-layout--faq">
     <div class="ps-grid" style="gap:16px;align-content:start">
-      {QUICK}
       <div class="ps-panel" style="padding:0;overflow:hidden">
         <img src="{ART}faq-denali.jpg" alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover">
         <div style="padding:14px 18px 18px"><h2 class="ps-h2" style="font-size:1.6rem">Have a question?</h2><p>Can&rsquo;t find what you need? Contact the DZ and we&rsquo;ll get you an answer.</p><a class="ps-btn ps-btn--primary ps-btn--block" href="/contact">{ico("mail")}Contact the DZ</a></div>
