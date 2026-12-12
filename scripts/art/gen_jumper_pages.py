@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(sys.argv[1])
-V = "20261212"
+V = "20261213"
 PHONE = '<a href="tel:+19077154300">(907) 715-4300</a>'
 BOOK = "https://alaska.reservations.dizio.app/"
 
@@ -92,6 +92,13 @@ def card(href, img, title, text, pos="50% 50%"):
         </a>"""
 
 
+def feat(href, img, icon, title, text, label, pos="50% 50%"):
+    return f"""<div class="th-panel th-feat">
+        <img class="th-feat__img" src="{img}" alt="" loading="lazy" style="object-position:{pos}">
+        <div class="th-feat__body"><h2>{ico(icon)}{title}</h2><p>{text}</p>{btn(href, label, None)}</div>
+      </div>"""
+
+
 def head(h2, kicker):
     return f"""<div class="dp-head"><h2 class="ps-h2">{h2}<span class="ps-underline"></span></h2><p class="ps-kicker">{kicker}</p></div>"""
 
@@ -128,17 +135,48 @@ pages["jumpers.html"] = page(
          "Alaska&rsquo;s home for licensed skydivers. Jump from our Cessna 206s over the Matanuska Valley and the Chugach, keep progressing your skills and be part of a strong skydiving community in the heart of Alaska.",
          [btn("/jumpers/tickets", "Jump tickets", "ticket"), btn("/jumpers/manifest", "DZ status &amp; manifest", "cal", "ghost", False)],
          pos="40% 40%"),
-    layout(f"""<div class="ps-panel">
-      {head("Jumper services &amp; information", "Everything you need for your next jump")}
-      <div class="ps-grid ps-grid--4">
-        {card("/jumpers/aircraft", ART + "card-aircraft.jpg", "Aircraft &amp; dropzone", "Two Cessna 206 jump planes at Palmer Municipal Airport.")}
-        {card("/jumpers/tickets", ART + "card-tickets.jpg", "Jump tickets &amp; pricing", "Lift tickets from " + price("lift_cessna") + ", coaching and rental gear.")}
-        {card("/jumpers/coaching", ART + "card-coaching.jpg", "Coaching &amp; skills", "Coach jumps with our staff to refine your skills and progress.")}
-        {card("/jumpers/visiting", ART + "card-visiting.jpg", "Visiting jumpers", "Traveling to Alaska? Everything you need for your visit.")}
+    f"""<section class="ps-section ps-sky th-hub">
+  <div class="ps-wrap">
+    <div class="th-panels">
+      {feat("/jumpers/tickets", ART + "fleet-n4794f.jpg", "ticket", "Jump tickets &amp; pricing", "Lift tickets from " + price("lift_cessna") + ", coaching and rental gear for licensed jumpers.", "View pricing", "50% 55%")}
+      <div class="th-panel th-status" id="th-status">
+        <div class="th-panel__head">{ico("plane")}<h2>DZ status</h2><span class="th-live" id="th-live" hidden>Live</span></div>
+        <div class="th-status__body">
+          <p class="th-status__line"><span class="th-dot" id="th-dot"></span><b id="th-dz">Checking&hellip;</b></p>
+          <p class="th-status__note" id="th-note">Jump days are Saturday &amp; Sunday, 8:00 AM &ndash; 7:00 PM, weather permitting.</p>
+          <p class="th-status__wx" id="th-wx">{ico("sun")}<span>Palmer (PAAQ) weather</span></p>
+        </div>
+        <div class="th-panel__foot">{btn("/jumpers/manifest", "DZ status &amp; manifest", None)}</div>
       </div>
-    </div>"""),
-    cta("Ready for your next jump?", "Join us at Alaska Skydive Center &mdash; Alaska&rsquo;s home for licensed skydivers.",
-        btn("/jumpers/tickets", "See jump tickets", "ticket")),
+      {feat("/jumpers/requirements", ART + "hero-asp.jpg", "doc", "Requirements", "License, currency, gear and dropzone requirements for visiting and local jumpers.", "View requirements", "30% 40%")}
+      {feat("/jumpers/visiting", ART + "hero-visiting.jpg", "pin", "Visiting jumpers", "Traveling to Alaska? Getting here, where to stay and what to bring.", "Plan your visit", "40% 40%")}
+    </div>
+    <nav class="th-iconbar" aria-label="More for jumpers">
+      <a href="/jumpers/aircraft">{ico("plane")}<span>Aircraft &amp; facilities</span></a>
+      <a href="/jumpers/coaching">{ico("cap")}<span>Coaching &amp; skills</span></a>
+      <a href="/jumpers/rules">{ico("list")}<span>DZ rules &amp; procedures</span></a>
+      <a href="/jumpers/manifest">{ico("cal")}<span>Manifest</span></a>
+      <a href="/jumpers/faq">{ico("q")}<span>FAQs</span></a>
+    </nav>
+  </div>
+</section>""",
+    cta("Jump Alaska", "Big scenery. Great jumps. Our dropzone.",
+        btn("/jumpers/tickets", "Book jumps", "ticket")),
+    scripts="""<script>
+(function () {
+  var t = document.getElementById("th-dz"), dot = document.getElementById("th-dot"), live = document.getElementById("th-live"), note = document.getElementById("th-note");
+  fetch("/_mdz/dz-status.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var fresh = d && d.status && (!d.expires_at || new Date(d.expires_at) > new Date());
+    if (!fresh) { t.textContent = "Not posted yet today"; return; }
+    t.textContent = d.label || d.status; dot.setAttribute("data-status", d.status); live.hidden = false;
+    if (d.announcement) note.textContent = d.announcement;
+  }).catch(function () { t.textContent = "Not posted yet today"; });
+  var wx = document.querySelector("#th-wx span"), src = document.getElementById("ps-wx-temp");
+  function copy() { if (src && /\d/.test(src.textContent)) wx.textContent = "Palmer " + src.textContent; }
+  setTimeout(copy, 1500); setTimeout(copy, 5000); setTimeout(copy, 12000);
+})();
+</script>
+""",
 )
 
 # ---------------------------------------------------------------- visiting (004-02)

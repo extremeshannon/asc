@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261212">
+<link rel="stylesheet" href="/css/site.css?v=20261213">
 </head>
 <body class="ps-body" data-asc-nav="jumpers">
 <!--# config errmsg="" -->
@@ -28,46 +28,64 @@
     </div>
   </div>
 </section>
-<section class="ps-section ps-sky">
-  <div class="ps-wrap dp-layout">
-    
-    <div class="ps-panel">
-      <div class="dp-head"><h2 class="ps-h2">Jumper services &amp; information<span class="ps-underline"></span></h2><p class="ps-kicker">Everything you need for your next jump</p></div>
-      <div class="ps-grid ps-grid--4">
-        <a class="ps-card ps-card--tall" href="/jumpers/aircraft">
-          <img class="ps-card__img" src="/site-assets/art/card-aircraft.jpg" alt="" loading="lazy" style="object-position:50% 50%">
-          <div class="ps-card__body"><h3 class="ps-card__title">Aircraft &amp; dropzone</h3><p class="ps-card__text">Two Cessna 206 jump planes at Palmer Municipal Airport.</p></div>
-          <span class="ps-card__go" aria-hidden="true"><svg class="ps-ico"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="ps-card ps-card--tall" href="/jumpers/tickets">
-          <img class="ps-card__img" src="/site-assets/art/card-tickets.jpg" alt="" loading="lazy" style="object-position:50% 50%">
-          <div class="ps-card__body"><h3 class="ps-card__title">Jump tickets &amp; pricing</h3><p class="ps-card__text">Lift tickets from <!--# include virtual="/_mdz/price/lift_cessna.html" -->, coaching and rental gear.</p></div>
-          <span class="ps-card__go" aria-hidden="true"><svg class="ps-ico"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="ps-card ps-card--tall" href="/jumpers/coaching">
-          <img class="ps-card__img" src="/site-assets/art/card-coaching.jpg" alt="" loading="lazy" style="object-position:50% 50%">
-          <div class="ps-card__body"><h3 class="ps-card__title">Coaching &amp; skills</h3><p class="ps-card__text">Coach jumps with our staff to refine your skills and progress.</p></div>
-          <span class="ps-card__go" aria-hidden="true"><svg class="ps-ico"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="ps-card ps-card--tall" href="/jumpers/visiting">
-          <img class="ps-card__img" src="/site-assets/art/card-visiting.jpg" alt="" loading="lazy" style="object-position:50% 50%">
-          <div class="ps-card__body"><h3 class="ps-card__title">Visiting jumpers</h3><p class="ps-card__text">Traveling to Alaska? Everything you need for your visit.</p></div>
-          <span class="ps-card__go" aria-hidden="true"><svg class="ps-ico"><use href="#i-arrow"/></svg></span>
-        </a>
+<section class="ps-section ps-sky th-hub">
+  <div class="ps-wrap">
+    <div class="th-panels">
+      <div class="th-panel th-feat">
+        <img class="th-feat__img" src="/site-assets/art/fleet-n4794f.jpg" alt="" loading="lazy" style="object-position:50% 55%">
+        <div class="th-feat__body"><h2><svg class="ps-ico"><use href="#i-ticket"/></svg>Jump tickets &amp; pricing</h2><p>Lift tickets from <!--# include virtual="/_mdz/price/lift_cessna.html" -->, coaching and rental gear for licensed jumpers.</p><a class="ps-btn ps-btn--primary ps-btn--lg" href="/jumpers/tickets">View pricing<svg class="ps-ico"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="th-panel th-status" id="th-status">
+        <div class="th-panel__head"><svg class="ps-ico"><use href="#i-plane"/></svg><h2>DZ status</h2><span class="th-live" id="th-live" hidden>Live</span></div>
+        <div class="th-status__body">
+          <p class="th-status__line"><span class="th-dot" id="th-dot"></span><b id="th-dz">Checking&hellip;</b></p>
+          <p class="th-status__note" id="th-note">Jump days are Saturday &amp; Sunday, 8:00 AM &ndash; 7:00 PM, weather permitting.</p>
+          <p class="th-status__wx" id="th-wx"><svg class="ps-ico"><use href="#i-sun"/></svg><span>Palmer (PAAQ) weather</span></p>
+        </div>
+        <div class="th-panel__foot"><a class="ps-btn ps-btn--primary ps-btn--lg" href="/jumpers/manifest">DZ status &amp; manifest<svg class="ps-ico"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="th-panel th-feat">
+        <img class="th-feat__img" src="/site-assets/art/hero-asp.jpg" alt="" loading="lazy" style="object-position:30% 40%">
+        <div class="th-feat__body"><h2><svg class="ps-ico"><use href="#i-doc"/></svg>Requirements</h2><p>License, currency, gear and dropzone requirements for visiting and local jumpers.</p><a class="ps-btn ps-btn--primary ps-btn--lg" href="/jumpers/requirements">View requirements<svg class="ps-ico"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="th-panel th-feat">
+        <img class="th-feat__img" src="/site-assets/art/hero-visiting.jpg" alt="" loading="lazy" style="object-position:40% 40%">
+        <div class="th-feat__body"><h2><svg class="ps-ico"><use href="#i-pin"/></svg>Visiting jumpers</h2><p>Traveling to Alaska? Getting here, where to stay and what to bring.</p><a class="ps-btn ps-btn--primary ps-btn--lg" href="/jumpers/visiting">Plan your visit<svg class="ps-ico"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
+    <nav class="th-iconbar" aria-label="More for jumpers">
+      <a href="/jumpers/aircraft"><svg class="ps-ico"><use href="#i-plane"/></svg><span>Aircraft &amp; facilities</span></a>
+      <a href="/jumpers/coaching"><svg class="ps-ico"><use href="#i-cap"/></svg><span>Coaching &amp; skills</span></a>
+      <a href="/jumpers/rules"><svg class="ps-ico"><use href="#i-list"/></svg><span>DZ rules &amp; procedures</span></a>
+      <a href="/jumpers/manifest"><svg class="ps-ico"><use href="#i-cal"/></svg><span>Manifest</span></a>
+      <a href="/jumpers/faq"><svg class="ps-ico"><use href="#i-q"/></svg><span>FAQs</span></a>
+    </nav>
   </div>
 </section>
 
 <div class="ps-mountains">
   <section class="ps-cta ps-cta--art" aria-labelledby="cta-h">
     <div class="ps-wrap ps-cta__inner">
-      <div><h2 id="cta-h"><span class="ps-dash" aria-hidden="true"></span>Ready for your next jump?<span class="ps-dash" aria-hidden="true"></span></h2><p>Join us at Alaska Skydive Center &mdash; Alaska&rsquo;s home for licensed skydivers.</p></div>
-      <div class="ps-cta__actions"><a class="ps-btn ps-btn--primary ps-btn--lg" href="/jumpers/tickets"><svg class="ps-ico"><use href="#i-ticket"/></svg>See jump tickets<svg class="ps-ico"><use href="#i-arrow"/></svg></a></div>
+      <div><h2 id="cta-h"><span class="ps-dash" aria-hidden="true"></span>Jump Alaska<span class="ps-dash" aria-hidden="true"></span></h2><p>Big scenery. Great jumps. Our dropzone.</p></div>
+      <div class="ps-cta__actions"><a class="ps-btn ps-btn--primary ps-btn--lg" href="/jumpers/tickets"><svg class="ps-ico"><use href="#i-ticket"/></svg>Book jumps<svg class="ps-ico"><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>
 </div>
 </main>
 <!--# include virtual="/footer.html" -->
+<script>
+(function () {
+  var t = document.getElementById("th-dz"), dot = document.getElementById("th-dot"), live = document.getElementById("th-live"), note = document.getElementById("th-note");
+  fetch("/_mdz/dz-status.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var fresh = d && d.status && (!d.expires_at || new Date(d.expires_at) > new Date());
+    if (!fresh) { t.textContent = "Not posted yet today"; return; }
+    t.textContent = d.label || d.status; dot.setAttribute("data-status", d.status); live.hidden = false;
+    if (d.announcement) note.textContent = d.announcement;
+  }).catch(function () { t.textContent = "Not posted yet today"; });
+  var wx = document.querySelector("#th-wx span"), src = document.getElementById("ps-wx-temp");
+  function copy() { if (src && /\d/.test(src.textContent)) wx.textContent = "Palmer " + src.textContent; }
+  setTimeout(copy, 1500); setTimeout(copy, 5000); setTimeout(copy, 12000);
+})();
+</script>
 </body>
 </html>
