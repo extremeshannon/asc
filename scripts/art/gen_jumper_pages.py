@@ -9,7 +9,7 @@ from pathlib import Path
 REPO = Path(sys.argv[1])
 V = "20261213"
 PHONE = '<a href="tel:+19077154300">(907) 715-4300</a>'
-BOOK = "https://alaska.reservations.dizio.app/"
+BOOK = "https://skyforgeak.com/dz/alaska-skydive-center/booking"
 
 
 def ico(name, cls=""):
